@@ -87,7 +87,7 @@ The electronics cost about **₹2,610**, plus about ₹780 for the window, print
 | Pure white PTFE sheet, 0.5 mm, a piece of 100 × 100 mm, and a silicone O-ring, 28 mm inside and 2 mm thick | | 170 |
 | ASA filament, light colour, about 220 g | | 240 |
 | Stainless screws: M2.5 × 10 mm pan head (18), M2.5 × 14 mm pan head (3), M2.5 × 12 mm countersunk with nuts (4) | | 170 |
-| Four push-on jumper wires (female, 2.54 mm, 30 cm) and a 4-pin header, neutral-cure silicone, foam tape, thin cable ties, heat-shrink | | 200 |
+| Four push-on jumper wires (female, 2.54 mm, 30 cm) and a 4-pin header, neutral-cure silicone, foam tape and soft foam, insulating tape, thin cable ties, heat-shrink | | 200 |
 
 Other LTR390 boards up to 27 × 20 mm should work too, such as Adafruit's. We have not found the exact place of the chip and the plug on the Waveshare board: the chip should sit under the middle of the window, and nothing on the board may stand more than 4.5 mm above it. If it does, make `tall` in [`board_holder.part.txt`](hardware/source/board_holder.part.txt) smaller. One distributor lists the chip as obsolete, so check that before you plan a series.
 
@@ -177,7 +177,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 
 - It needs the taller hood of the present files.
 - **Stick insulating (Kapton) tape over the heads of the three tray screws.** They are steel and sit under the board, close to its pins.
-- Lay the board on strips of non-conducting foam tape, 2.5 mm thick, and hold it with the tray's cable ties. Do not screw it down: the battery is underneath.
+- Lay the board on strips of non-conducting foam tape, 2.5 mm thick. Do not screw it down: the battery is underneath. Cable ties do not hold it either, because the board covers or misses the tray's slots.
+- Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's nuts. By the model there is 3.9 mm of space up to the hood's roof, so the closed hood presses the pad lightly and keeps the board down. Measure your own boards: the pad should be 1 to 1.5 mm thicker than the space. If the hood does not close without force, take a thinner pad.
 - The four sensor wires get an XH plug at one end and push-on ends at the other. Lead the **push-on ends** down through the hole in the case base, because the plug is too wide for it.
 - Finish all soldering before the battery goes into the case.
 
@@ -213,7 +214,7 @@ First load the firmware and try everything on the table. **Finish all soldering 
 **The case**
 
 5. Lead the four push-on ends down through the hole in the case base, one after the other.
-6. Tape the battery to the base with the heat switch touching it, then screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Strap the boards to the tray.
+6. Tape the battery to the base with the heat switch touching it, then screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Lay the joined boards on foam tape and strap them to the tray with a cable tie through the two slots at that end. Leave the other two slots empty: the battery bay's wall blocks them, and a tie over the battery would take the room it needs to swell.
 7. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
 8. **Check the battery's plus and minus with a meter before you plug it in**, on both halves of the plug: the battery's + must meet the wire to BAT+. JST plugs are sold with either wire order, and a wrong one can destroy the board or make the battery dangerous. Then plug it in and close the hood with four M2.5 × 10 mm screws. Later, the two at the back can be reached with a thin screwdriver through the two 6 mm holes in the bracket, once it is off its wall.
 
