@@ -1,0 +1,42 @@
+partdown 3
+assembly "Sun meter" {
+  use bracket = part("bracket.part")
+  use base = part("base.part")
+  use tray = part("tray.part")
+  use hood = part("hood.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use post = part("sensor_post.part")
+  use holder = part("board_holder.part")
+  use sensor = part("sensor.part")
+  use o_ring = part("o_ring.part")
+  use window = part("window_disc.part")
+  use cap = part("window_cap.part")
+  use screws = part("screw.part", copies: 4)
+
+  // Shared solar housing with the electronics
+  joint base_on = fixed(bracket.case_seat, base.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint battery_in = fixed(base.home, battery.foot, offset_a: place(origin: [0, 0, 9.75 mm], z: [0, 0, 1]))
+  joint switch_in = fixed(base.home, heat_switch.foot, offset_a: place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1]))
+  joint radio_in = fixed(base.home, radio.foot, offset_a: place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1]))
+
+  // The window looks at the sky from its own post
+  joint post_on = fixed(bracket.post_seat, post.seat, same_way: true)
+  joint holder_on = fixed(bracket.post_seat, holder.seat, same_way: true)
+  joint sensor_in = fixed(holder.board_middle, sensor.foot, same_way: true)
+  joint ring_in = fixed(post.groove, o_ring.foot, same_way: true)
+  joint cap_on = fixed(post.head, cap.seat, same_way: true)
+  joint window_in = fixed(cap.window, window.foot, same_way: true)
+  joint screws_in = fixed(cap.heads, screws.under_head)
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Cap screw" {
+  bought
+  designation "Stainless pan head self-tapping screw M2.5 x 10 mm"
+  material "304 stainless"
+  color "#b9bec4"
+  sketch head_plan on xy { head = circle(d: 5 mm) }
+  head = extrude(head_plan, 1.8 mm)
+  sketch shank_plan on xy { shank = circle(d: 2.1 mm) }
+  shank = extrude(shank_plan, 10 mm, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

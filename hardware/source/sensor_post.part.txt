@@ -1,0 +1,33 @@
+partdown 3
+part "Window post" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "PETG"
+
+  param length = 44 mm in 44..60 mm "Post length"
+  param width = 40 mm in 40..56 mm "Post width"
+  // why: the window has to stand higher than the solar panel, or the panel shades it from a low sun
+  param tall = 50 mm in 48..70 mm "Post height"
+  let skin = 3 mm
+
+  sketch plan on xy { outline = rect(length, width, corner: 7 mm) }
+  body = extrude(plan, tall)
+  top_edge = chamfer(edges(body.top, body.sides), 0.6 mm)
+  // Room for the sensor board on its holder, open below
+  sketch room_plan on body.bottom { room = rect(28.5 mm, 21.5 mm, corner: 1 mm) }
+  room = cut(room_plan, depth: tall - skin)
+  // The light comes in here
+  light_hole = hole(body.top, at: [0, 0], d: 21 mm)
+  // Groove for a silicone O-ring, 28 mm inside and 2 mm thick
+  sketch ring_plan on body.top { ring = circle(d: 32.6 mm) - circle(d: 27.4 mm) }
+  ring_groove = cut(ring_plan, depth: 1.5 mm)
+  // Pilots for M2.5 x 10 screws, from the cap above and from the bracket below
+  cap_pilots = hole(body.top, at: grid(center: [0, 0], count: [2, 2], step: [34 mm, 30 mm]), d: 2.1 mm, depth: 8 mm)
+  foot_pilots = hole(body.bottom, at: grid(center: [0, 0], count: [2, 2], step: [34 mm, 30 mm]), d: 2.1 mm, depth: 7 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame head = place(origin: [0, 0, tall], z: [0, 0, 1])
+  frame groove = place(origin: [0, 0, tall - 1.5 mm], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [0, 13 mm])
+}

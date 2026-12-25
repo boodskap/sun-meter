@@ -1,0 +1,35 @@
+partdown 3
+part "Board holder" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+
+  // why: leaves 5 mm between the board and the roof of the post, for plugs on the board
+  param tall = 39.4 mm in 34..60 mm "Holder height"
+  param length = 27 mm in 20..27.5 mm "Holder length"
+  param width = 20 mm in 16..20.5 mm "Holder width"
+
+  sketch plan on xy { outline = rect(length, width, corner: 1.5 mm) }
+  body = extrude(plan, tall)
+  // The wires come up the middle and leave under the board to one end
+  bore = hole(body.top, at: [0, 0], d: 7 mm)
+  sketch channel_plan on body.top { run = rect(length / 2 + 4 mm, 8 mm, center: [length / 4, 0]) }
+  channel = cut(channel_plan, depth: 5 mm)
+  // Notches for a thin cable tie around the board and the holder's head
+  sketch tie_plan on xy(tall - 9 mm) { slots = rect(3 mm, 2 mm, center: [-10 mm, width / 2]) + rect(3 mm, 2 mm, center: [-10 mm, -width / 2]) }
+  tie_notches = cut(tie_plan, depth: 9 mm, from: -9 mm)
+  sketch tie_way on yz(-11.5 mm) { way = rect(width + 2 mm, 2 mm, center: [0, tall - 8 mm]) }
+  tie_tunnel = cut(tie_way, depth: 3 mm, from: -3 mm)
+  // Pocket where the four push-on wires from the case meet the pins of the board's wires.
+  // why: so nothing has to be soldered once the battery is in the case
+  sketch pocket_plan on body.front { pocket = rect(14 mm, tall - 14.4 mm, center: [0, (tall + 4.4 mm) / 2], corner: 1 mm) }
+  plug_pocket = cut(pocket_plan, depth: 9 mm)
+  // Pilots for M2.5 x 10 screws from below
+  pilots = hole(body.bottom, at: [[-9 mm, 0], [9 mm, 0]], d: 2.1 mm, depth: 7 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board = place(body.top, at: [-9 mm, 7 mm], x: [1, 0, 0])
+  frame board_middle = place(origin: [0, 0, tall + 1 mm], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 7 mm])
+}

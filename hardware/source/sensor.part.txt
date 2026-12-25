@@ -1,0 +1,16 @@
+partdown 3
+part "UV and light sensor board" {
+  bought
+  designation "Waveshare UV Sensor (C) with LTR390-UV"
+  mass 3 g
+  color "#2f5d8a"
+  // rough: outline from the seller's 27 x 20 mm. Where the chip and the plug sit is a guess
+  param x = 27 mm in 15..28 mm "Length"
+  param y = 20 mm in 12..21 mm "Width"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(2 mm, 2 mm) }
+  chip = extrude(chip_plan, 0.7 mm)
+  color chip.top "#d9c9a0"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

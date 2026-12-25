@@ -1,0 +1,58 @@
+partdown 3
+part "Wall, railing and post bracket" {
+  use base = part("base.part")
+  use post = part("sensor_post.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+
+  // why: 12 mm was too weak across the layers in the test with someone leaning on it
+  param thick = 15 mm in 12..18 mm "Arm thickness"
+  param plate = 10 mm in 8..14 mm "Wall plate thickness"
+  param wide = 60 mm in 56..74 mm "Width"
+  param stand_off = 44 mm in 44..80 mm "Case centre to wall"
+  param up = 40 mm in 38..46 mm "Wall plate above the arm"
+  param down = 46 mm in 46..60 mm "Wall plate below the arm's top"
+  // why: the window stands at the free end, so that neither the wall nor the case hides the sky
+  param reach = 48 mm in 46..70 mm "Window centre in front of the case centre"
+  let front = -reach - post.width / 2 - 2 mm
+  let face = stand_off - plate
+
+  // Seen from the side: an arm under the case and the window, and a plate against the wall.
+  // why: printed lying on this side, so the layers run along the arm and it needs no supports
+  sketch side_view on yz(-wide / 2) {
+    outline = polygon([[front, -thick], [face, -thick], [face, -down], [stand_off, -down], [stand_off, up], [face, up], [face, 0], [front, 0]], corner: [2 mm, 14 mm, 2 mm, 0.5 mm, 0.5 mm, 2 mm, 3.5 mm, 0.5 mm])
+  }
+  body = extrude(side_view, wide)
+
+  // Standard mount: M2.5 x 10 screws come up into the case
+  case_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+  // The same screws hold the window post, and two more the board holder inside it
+  post_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-17 mm, reach + 15 mm], [17 mm, reach + 15 mm], [17 mm, reach - 15 mm], [-17 mm, reach - 15 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+  holder_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-9 mm, reach], [9 mm, reach]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+
+  // The four wires go down out of the case, along the underside, and up into the post
+  wire_holes = hole(body.top.near([0, 0, 0]), at: [[0, 0], [0, -reach]], d: 7 mm)
+  sketch groove_plan on xy(-thick) { run = slot(from: [0, 0], to: [0, -reach], width: 7 mm) }
+  wire_groove = cut(groove_plan, depth: 4 mm, from: -4 mm)
+
+  // Four wall screws, reached before the case is on
+  wall_screws = hole(body.front.near([0, face, 30 mm]), at: [[-17 mm, 27 mm], [17 mm, 27 mm]], d: 4.8 mm)
+  low_screws = hole(body.front.near([0, face, -36 mm]), at: [[-18 mm, -36 mm], [18 mm, -36 mm]], d: 4.8 mm)
+  // Way through for the screwdriver, to open the case's rear hood screws with the bracket off the wall
+  driver_holes = hole(body.front.near([0, face, 30 mm]), at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 6 mm)
+  // Slots for clamps or cable ties up to 9 mm wide: the upper and lower pair for a flat rail or
+  // pipe, the side pairs for an upright post
+  sketch strap_plan on xz(-stand_off) {
+    level = repeat(rect(10 mm, 3.5 mm, corner: 1 mm), at: [[-10 mm, 35 mm], [10 mm, 35 mm], [-6.5 mm, -41 mm], [6.5 mm, -41 mm]])
+    upright = repeat(rect(3.5 mm, 10 mm, corner: 1 mm), at: [[-26 mm, 22 mm], [26 mm, 22 mm], [-26 mm, -36 mm], [26 mm, -36 mm]])
+  }
+  straps = cut(strap_plan, depth: plate * 2.5, both: true)
+  // Hole for a safety cord, meant to keep it from dropping when a strap gives way
+  cord = hole(body.front.near([0, face, 35 mm]), at: [24.5 mm, 34.5 mm], d: 5 mm)
+
+  frame case_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame post_seat = place(origin: [0, -reach, 0], z: [0, 0, 1])
+  frame print_bed = place(body.left, at: [10 mm, 0])
+}

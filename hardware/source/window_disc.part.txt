@@ -1,0 +1,12 @@
+partdown 3
+part "Window disc" {
+  bought
+  designation "PTFE sheet 0.5 mm, cut to a 36 mm disc"
+  material "PTFE" (density: 2170 kg/m3)
+  color "#f7f7f5"
+  param d = 36 mm in 34..38 mm "Diameter"
+  param t = 0.5 mm in 0.3..1 mm "Thickness"
+  sketch plan on xy { rim = circle(d: d) }
+  body = extrude(plan, t)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

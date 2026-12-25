@@ -1,0 +1,32 @@
+partdown 3
+part "Window cap" {
+  use post = part("sensor_post.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+
+  param thick = 3.6 mm in 3..5 mm "Cap thickness"
+  param window_d = 36 mm in 34..38 mm "Window disc diameter"
+  // why: with a 0.5 mm disc this presses the 2 mm O-ring by about a fifth
+  param pocket_depth = 0.6 mm in 0.4..1.2 mm "Pocket for the window"
+
+  sketch plan on xy { outline = rect(post.length, post.width, corner: 7 mm) }
+  body = extrude(plan, thick)
+  top_edge = chamfer(edges(body.top, body.sides), 0.8 mm)
+  // The window disc lies in here
+  sketch pocket_plan on body.bottom { pocket = circle(d: window_d + 0.6 mm) }
+  pocket = cut(pocket_plan, depth: pocket_depth)
+  // Opening, wider at the top so that a low sun still reaches the window
+  opening = hole(body.top, at: [0, 0], d: 16 mm, countersink_d: 21 mm)
+  // Rain runs off the window through these
+  sketch drain_plan on body.top { cross = rect(post.length + 4 mm, 3 mm) + rect(3 mm, post.width + 4 mm) }
+  drains = cut(drain_plan, depth: thick - pocket_depth - 0.6 mm)
+  // M2.5 x 10 screws into the post
+  screws = hole(body.top, at: grid(center: [0, 0], count: [2, 2], step: [34 mm, 30 mm]), d: 2.8 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame window = place(origin: [0, 0, pocket_depth - 0.5 mm], z: [0, 0, 1])
+  frame heads = place(body.top, at: grid(center: [0, 0], count: [2, 2], step: [34 mm, 30 mm]))
+  frame print_bed = place(body.top, at: [0, 14 mm])
+}
