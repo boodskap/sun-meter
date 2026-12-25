@@ -16,7 +16,7 @@ A small solar sensor that you can print and build yourself. It tells you the UV 
 - **A window that is chosen for UV.** Glass and most clear plastics hold back the rays that matter most here, so it is a thin disc of white PTFE.
 - **Can be calibrated at home**, with nothing but a clear day.
 - **Runs on sunlight.** A small panel on top charges a 500 mAh battery inside.
-- **Goes on a wall, a rail or a post.** One bracket has holes for screws and slots for straps, and a hole for a safety cord.
+- **Goes on a wall, a parapet or a flat post** with four screws, and has a hole for a safety cord.
 - **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
 
 ```mermaid
@@ -91,7 +91,7 @@ The electronics cost about **₹2,610**, plus about ₹780 for the window, print
 
 Other LTR390 boards up to 27 × 20 mm should work too, such as Adafruit's. We have not found the exact place of the chip and the plug on the Waveshare board: the chip should sit under the middle of the window, and nothing on the board may stand more than 4.5 mm above it. If it does, make `tall` in [`board_holder.part.txt`](hardware/source/board_holder.part.txt) smaller. One distributor lists the chip as obsolete, so check that before you plan a series.
 
-You also need two steel straps or strong UV-proof cable ties up to 9 mm wide, or four 4 mm screws with wall plugs, and a metre of 3 mm cord.
+You also need four 4 mm screws with washers, and with wall plugs for masonry, and a metre of 3 mm cord.
 
 ## Printing
 
@@ -164,26 +164,27 @@ First load the firmware and try everything on the table. **Finish all soldering 
 5. Lead the four push-on ends down through the hole in the case base, one after the other.
 6. Tape the battery to the base with the heat switch touching it, then screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Strap the boards to the tray.
 7. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
-8. **Check the battery's plus and minus with a meter before you plug it in**, on both halves of the plug: the battery's + must meet the wire to BAT+. JST plugs are sold with either wire order, and a wrong one can destroy the board or make the battery dangerous. Then plug it in and close the hood with four M2.5 × 10 mm screws. Later, the two at the back can be reached with a thin screwdriver through the two 6 mm holes in the bracket, once it is off its wall or post.
+8. **Check the battery's plus and minus with a meter before you plug it in**, on both halves of the plug: the battery's + must meet the wire to BAT+. JST plugs are sold with either wire order, and a wrong one can destroy the board or make the battery dangerous. Then plug it in and close the hood with four M2.5 × 10 mm screws. Later, the two at the back can be reached with a thin screwdriver through the two 6 mm holes in the bracket, once it is off its wall.
 
 **On the bracket**
 
-9. **For a wall**, screw the bracket on now, because the case will cover its upper screws. **For a rail or a post**, thread the straps through their slots now.
+9. Screw the bracket on now with four screws, because the case will cover the upper two. Its whole back must lie flat on something firm. Do not hang it on straps or cable ties: see [Where to put it](#where-to-put-it).
 10. Lead the four wires down through the arm's hole near the wall plate. Put a ring of silicone around that hole, and screw the case on from below with four M2.5 × 10 mm screws.
 11. Lay the wires in the groove under the arm, and lead them up through the front hole and through the board holder. Screw the holder on from below with two M2.5 × 10 mm screws.
 12. Push the wires onto the header in the holder's pocket, and check each one against the table. Fix the sensor board on top with foam tape and a thin cable tie at its end, with the chip up and in the middle.
 13. See that it sends, then slide the window post over the holder and screw it on from below with four M2.5 × 10 mm screws, for now without silicone.
 14. Lay the O-ring in its groove and the PTFE disc on it. Put on the cap and tighten its four M2.5 × 10 mm screws crosswise, until the cap touches the post.
 15. [Calibrate it](#calibrate-it). Only then seal around the foot of the post, and fill the groove under the arm with silicone.
-16. Tie the cord through the round hole in the bracket's upper corner **and around something firm**, such as the railing.
+16. Tie the cord through the round hole in the bracket's upper corner **and around something firm** that does not depend on the bracket's screws, such as a railing or an eye screw of its own.
 
 ## Where to put it
 
-- **Under the open sky.** Much of the UV comes from the blue sky and not straight from the sun. Beside a wall the meter sees only half the sky and reads too low. The top of a post or a terrace railing is best.
+- **Under the open sky.** Much of the UV comes from the blue sky and not straight from the sun. Halfway up a wall the meter sees only half the sky and reads too low. Best is the side of a terrace parapet or of a thick wooden post, with the window about level with its top. Keep the screws as far from the edge as their plugs ask for.
 - **No shade from about 9 to 4 o'clock**, not even from a wire or a branch.
 - **Level.** Lay a spirit level on the window's cap, both ways.
 - **Where you can reach it**, because the window has to be wiped.
-- **On the inner side of the railing**, so that nothing can fall on the people below.
+- **On the inner side of the parapet**, so that nothing can fall on the people below.
+- **Not on a railing, a pipe or a round pole.** With straps alone the bracket came out too weak when it was pushed sideways on a round pipe (a factor of 1.4, and we want at least 2), and its arm is in the way of a strap round a level rail. The slots in its plate are only for a steel band as a second hold beside the screws.
 
 ## Calibrate it
 
@@ -270,8 +271,8 @@ To charge by USB, take the bracket down, undo the hood's four screws (the rear t
 - **Not for lamps.** Do not use it for tanning lamps, germicidal lamps or welding.
 - **A dirty window reads low.** Wipe it with a soft wet cloth every few weeks, and after dust storms. Change the disc when it is scratched or yellow.
 - **Clouds.** Each reading is a moment, not an average. Broken clouds make it jump.
-- **It must not fall.** Tie the safety cord, and check the straps after storms and once a year. Do not hang it outside a railing above a street or a path.
-- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on its end with 6 kg and the side wind of a storm together, and an allowance for hot plastic, gave an estimated 3.6 times the strength it needs on four wall screws. Straps, screws, the wall, shaking and poor prints were not checked.
+- **It must not fall.** Tie the safety cord, and check the cord and the screws after storms and once a year. Do not hang it above a street or a path.
+- **Strength is only a calculation.** We checked the bracket on a computer, on four wall screws at 60 °C: 10 kg pushing down on the case, pulling it away or pushing it sideways, and someone leaning on the window's end with 6 kg in a storm. The lowest result was an estimated 3.4 times the strength it needs. Under its own weight for ten years it was 7. The screws, the plugs, the wall, shaking and poor prints were not checked.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **The case and the post** are meant to shed rain but are not sealed against standing water. If mist shows under the window, open the post and dry it.
 - **Lightning.** Do not make it the highest point, and stay away from it in a storm.
@@ -287,7 +288,7 @@ This design is free to take and improve. What we would do next:
 - The UV index beside a calibrated instrument, from sunrise to sunset, in clear, hazy and cloudy weather, for a whole year.
 - How much UV the PTFE lets through at each wavelength and angle, how much that differs from sheet to sheet, and how it ages.
 - The window's seal in a monsoon, and mist inside the post.
-- The bracket and its straps with real loads, heat and shaking.
+- The bracket and its screws with real loads, heat and shaking.
 - Radio range, battery life, and the fit of the printed parts.
 
 **Improve**
@@ -298,6 +299,7 @@ This design is free to take and improve. What we would do next:
 - Average over several minutes, and correct for the height of the sun.
 - Replace the hand wiring with one circuit board, and add a vent that lets damp out.
 - Give every unit its own radio key at the factory.
+- Add a mount for railings and round poles that is bolted, with a V behind it, and test it.
 
 **Standards and approvals to look at** (a starting point: we have not checked the design against them)
 
