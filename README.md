@@ -158,7 +158,7 @@ First load the firmware and try everything on the table. **Finish all soldering 
 5. Lead the four push-on ends down through the hole in the case base, one after the other.
 6. Tape the battery to the base with the heat switch touching it, then screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Strap the boards to the tray.
 7. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
-8. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Later, the two at the back can be reached with a thin screwdriver through the two 6 mm holes in the bracket, once it is off its wall or post.
+8. **Check the battery's plus and minus with a meter before you plug it in**, on both halves of the plug: the battery's + must meet the wire to BAT+. JST plugs are sold with either wire order, and a wrong one can destroy the board or make the battery dangerous. Then plug it in and close the hood with four M2.5 × 10 mm screws. Later, the two at the back can be reached with a thin screwdriver through the two 6 mm holes in the bracket, once it is off its wall or post.
 
 **On the bracket**
 
