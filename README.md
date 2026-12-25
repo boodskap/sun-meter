@@ -31,11 +31,17 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibrate it](#calibrate-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibrate it](#calibrate-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the sun meter on a wall: the sensor under its white window on the left, the solar case with radio and battery beside it, both on one bracket](docs/images/cutaway.png)
+
+![Exploded view of the sun meter with its parts named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
 
 ## How it works
-
-![Section through the sun meter, with its parts named](docs/images/inside.png)
 
 The chip, a Lite-On LTR390-UV, counts ultraviolet light and visible light one after the other. The program turns the counts into a UV index and into lux.
 

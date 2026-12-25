@@ -1,0 +1,266 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "hide": [],
+ "looks": {
+  "bracket": "blue",
+  "base": "white",
+  "hood": "white",
+  "shade": "white",
+  "tray": "teal",
+  "post": "white",
+  "holder": "teal",
+  "cap": "blue",
+  "window": "light",
+  "o_ring": "rubber",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "sensor": "board",
+  "screws": "steel",
+  "spacers": "white",
+  "wire_sleeve": "white",
+  "heat_switch": "black"
+ },
+ "cutaway": {
+  "cut": [
+   "bracket",
+   "base",
+   "tray",
+   "hood",
+   "shade",
+   "wire_sleeve",
+   "post",
+   "holder",
+   "cap",
+   "window",
+   "o_ring",
+   "wall"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 0,
+   "remove": "+"
+  },
+  "view": [
+   1,
+   -0.2,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     130,
+     24,
+     120
+    ],
+    "at": [
+     0,
+     56,
+     0
+    ],
+    "look": "brick"
+   }
+  ],
+  "labels": {
+   "window": [
+    "PTFE window",
+    "lets UV through, spreads it"
+   ],
+   "sensor": [
+    "UV and light sensor",
+    "LTR390 board"
+   ],
+   "post": [
+    "Window post",
+    "higher than the panel"
+   ],
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings"
+   ],
+   "battery": [
+    "LiPo battery",
+    "runs it at night"
+   ],
+   "bracket": [
+    "Bracket",
+    "screws to the wall"
+   ],
+   "wall": [
+    "Wall",
+    "or a rail or a post"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "screws",
+    "panel"
+   ],
+   [
+    "cap",
+    "shade"
+   ],
+   [
+    "window",
+    "spacers",
+    "wire_sleeve"
+   ],
+   [
+    "o_ring",
+    "hood"
+   ],
+   [
+    "sensor",
+    "radio"
+   ],
+   [
+    "holder",
+    "tray"
+   ],
+   [
+    "post",
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "bracket"
+  ],
+  "labels": {
+   "cap": [
+    "Window cap",
+    "printed",
+    "l"
+   ],
+   "window": [
+    "Window",
+    "white PTFE disc, 0.5 mm",
+    "l"
+   ],
+   "o_ring": [
+    "O-ring",
+    "28 x 2 mm, keeps rain out",
+    "l"
+   ],
+   "sensor": [
+    "UV and light sensor",
+    "LTR390 board",
+    "l"
+   ],
+   "holder": [
+    "Board holder",
+    "printed",
+    "l"
+   ],
+   "post": [
+    "Window post",
+    "printed",
+    "l"
+   ],
+   "panel": [
+    "Solar panel",
+    "on top",
+    "r"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed",
+    "r"
+   ],
+   "hood": [
+    "Hood",
+    "printed",
+    "r"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed",
+    "r"
+   ],
+   "battery": [
+    "LiPo battery",
+    "protected",
+    "r"
+   ],
+   "base": [
+    "Base",
+    "printed",
+    "r"
+   ],
+   "bracket": [
+    "Bracket",
+    "printed",
+    "r"
+   ],
+   "screws": [
+    "Cap screws",
+    "four",
+    "l"
+   ],
+   "spacers": [
+    "Spacers",
+    "an air gap under the panel",
+    "r"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "stops charging when hot",
+    "r"
+   ]
+  },
+  "view": [
+   1,
+   -0.3,
+   0.5
+  ],
+  "shift": {
+   "screws": [
+    0,
+    -14,
+    0
+   ],
+   "cap": [
+    0,
+    -14,
+    0
+   ],
+   "window": [
+    0,
+    -14,
+    0
+   ],
+   "o_ring": [
+    0,
+    -14,
+    0
+   ],
+   "sensor": [
+    0,
+    -14,
+    0
+   ],
+   "holder": [
+    0,
+    -14,
+    0
+   ],
+   "post": [
+    0,
+    -14,
+    0
+   ]
+  }
+ }
+}
