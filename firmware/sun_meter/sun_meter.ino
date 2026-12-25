@@ -6,7 +6,7 @@
 #include "sensor_node.h"
 #include "sun_logic.h"
 
-constexpr uint8_t PIN_POWER = D0;  // the board's VCC
+constexpr uint8_t PIN_POWER = D0;  // the board's VCC. Cut this pin toward the radio board (README, Wiring)
 constexpr uint8_t PIN_CLOCK = D6;  // SCL
 constexpr uint8_t PIN_DATA = D7;   // SDA
 

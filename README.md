@@ -127,10 +127,17 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Panel − | GND |
 | Battery +, through the plug | XIAO BAT+ pad |
 | Battery −, through the plug | XIAO BAT− pad |
-| Sensor board VCC (or VIN) | D0 |
+| Sensor board VCC (or VIN) | D0 on the XIAO, with its pin to the radio board cut |
 | Sensor board GND | GND |
 | Sensor board SCL | D6 |
 | Sensor board SDA | D7 |
+
+> [!IMPORTANT]
+> **Cut the XIAO's D0 pin before you join the two boards.** The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. With the pin in place, about 0.33 mA would flow all the time while the unit sleeps, some 8 mAh a day, and a press on the button would short the sensor's supply. We read this in Seeed's board files and have not measured it.
+>
+> 1. With the USB socket at the top, D0 is the first pin on the left. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out instead.
+> 2. Solder the wire to D0 on the XIAO itself.
+> 3. Join the boards. With no battery, no USB and the sensor not connected, measure between D0 and 3V3. If the meter shows about 10 kΩ, the pin still touches: take the boards apart and look again.
 
 VCC goes to D0 and not to 3V3, because the program switches the sensor off between readings. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
@@ -155,8 +162,8 @@ First load the firmware and try everything on the table. **Finish all soldering 
 **The parts on the bench**
 
 1. Solder four wires of about 5 cm to VCC, GND, SDA and SCL of the sensor board, and their other ends to the 4-pin header. Put heat-shrink on each pin's joint.
-2. Take four push-on wires of 30 cm. Solder their bare ends to D0, D6, D7 and GND of the XIAO. Label the push-on ends, because they all look alike later.
-3. Finish the panel, diode, heat switch and battery wiring from the table above.
+2. **Cut the XIAO's D0 pin**, as the [wiring section](#wiring) says, and solder the battery lead to the BAT pads. Then take four push-on wires of 30 cm, and solder their bare ends to D0, D6, D7 and GND of the XIAO. Label the push-on ends, because they all look alike later. Only now join the two boards, and **check D0 with the meter**.
+3. Finish the panel, diode and heat switch wiring from the table above.
 4. Cut a 36 mm disc from the PTFE sheet with scissors. Do not touch its middle, and wipe it with alcohol.
 
 **The case**
@@ -260,7 +267,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ## Battery life
 
-**These are estimates. Nothing has been measured.** With the home receiver it should use about 3 mAh a day, and somewhat more on days when clouds come and go. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the sky in between.
+**These are estimates. Nothing has been measured.** With the home receiver it should use about 3 mAh a day, and somewhat more on days when clouds come and go. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. **All these figures need the [cut D0 pin](#wiring).** Without the cut it would use about 11 mAh a day, and the cell would last about six weeks. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the sky in between.
 
 To charge by USB, take the bracket down, undo the hood's four screws (the rear two through the 6 mm holes in the bracket) and lift the hood off in a dry place. The panel's wires stay on, so do not pull. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 
