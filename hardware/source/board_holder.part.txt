@@ -6,7 +6,7 @@ part "Board holder" {
   or made by print(walls: 3, infill: 15), material "PETG"
 
   // why: leaves 5 mm between the board and the roof of the post, for plugs on the board
-  param tall = 39.4 mm in 34..60 mm "Holder height"
+  param tall = 42.4 mm in 34..60 mm "Holder height"
   param length = 27 mm in 20..27.5 mm "Holder length"
   param width = 20 mm in 16..20.5 mm "Holder width"
 

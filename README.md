@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibrate it](#calibrate-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibrate it](#calibrate-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -85,7 +85,7 @@ The electronics cost about **₹2,610**, plus about ₹780 for the window, print
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | **Window, printing and assembly** | | **780 (est.)** |
 | Pure white PTFE sheet, 0.5 mm, a piece of 100 × 100 mm, and a silicone O-ring, 28 mm inside and 2 mm thick | | 170 |
-| ASA filament, light colour, about 215 g | | 240 |
+| ASA filament, light colour, about 220 g | | 240 |
 | Stainless screws: M2.5 × 10 mm pan head (18), M2.5 × 14 mm pan head (3), M2.5 × 12 mm countersunk with nuts (4) | | 170 |
 | Four push-on jumper wires (female, 2.54 mm, 30 cm) and a 4-pin header, neutral-cure silicone, foam tape, thin cable ties, heat-shrink | | 200 |
 
@@ -104,12 +104,14 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `window_cap` | 1 | 4, solid | Top down |
 | `board_holder` | 1 | 3, 15% | |
 | `base`, `sunshade` | 1 each | 4, 30% | The solar case, shared with other sensors |
-| `hood` | 1 | 4, 20% | |
+| `hood` | 1 | 4, 20% | 38.4 mm high in print |
 | `tray` | 1 | 3, 40% | |
 | `spacer_print_4` | 4 | solid | |
 | `wire_sleeve` | 1 | solid | |
 
 Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. A light colour keeps the battery cooler.
+
+**Do not mix old and new prints.** On 25 December 2026 the hood, the window post and the board holder became 3 mm taller, so that the circuit board fits and the window still stands above the panel. Print all three from the present files. The post is now 53 mm high and the holder 42.4 mm.
 
 ## Wiring
 
@@ -141,6 +143,46 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 VCC goes to D0 and not to 3V3, because the program switches the sensor off between readings. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The sensor stays on its own small board under the window and gets a plug. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Two things differ from the hand wiring.** D0 is not joined to the radio board here, so **the XIAO's D0 pin stays uncut**. And a small transistor (Q1) protects the XIAO from a reversed battery. Check the polarity with a meter all the same.
+
+**To order it**, send [`sun_meter_gerbers.zip`](hardware/pcb/fabrication/sun_meter_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [parts list](hardware/pcb/fabrication/sun_meter_parts_list.csv) and the [placement file](hardware/pcb/fabrication/sun_meter_placement.csv) are for having the small parts fitted. We left the shop part numbers empty, so whoever orders fills them in and checks each part's direction in the maker's preview. The [circuit diagram](hardware/pcb/fabrication/sun_meter_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/sun_meter_assembly_drawing.pdf) and the KiCad 9 files are in [`hardware/pcb`](hardware/pcb).
+
+| Plug | Type | What goes in |
+|---|---|---|
+| J1 BATTERY | JST PH, 2 pins, 2.0 mm | Battery, + and − as printed |
+| J2 SOLAR | JST XH, 2 pins, 2.5 mm | Panel, + and − as printed |
+| J3 HEAT SW | JST XH, 3 pins | Heat switch, on the **outer two** pins |
+| J4 UV SENSOR | JST XH, 4 pins | Sensor board: V+ to VCC, G to GND, CL to SCL, DA to SDA |
+
+**Putting it together**
+
+1. Solder the small parts, or have the board maker do it. Then solder the four sockets by hand.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes, and check that they touch neither each other nor another pad. Solder the 14 pins and then the two wires.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut every pin on the underside to 2 mm or less.** Then check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then take USB off, check the battery's polarity with a meter at the plug, and plug it in.
+
+**In the case**
+
+- It needs the taller hood of the present files.
+- **Stick insulating (Kapton) tape over the heads of the three tray screws.** They are steel and sit under the board, close to its pins.
+- Lay the board on strips of non-conducting foam tape, 2.5 mm thick, and hold it with the tray's cable ties. Do not screw it down: the battery is underneath.
+- The four sensor wires get an XH plug at one end and push-on ends at the other. Lead the **push-on ends** down through the hole in the case base, because the plug is too wide for it.
+- Finish all soldering before the battery goes into the case.
+
+With the board, steps 2 and 3 of the [assembly](#assembly) fall away, and in step 6 the board takes the place of the two radio boards.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -156,6 +198,8 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 A green light on the XIAO blinks once when it starts. Five red blinks mean that the radio was not found.
 
 ## Assembly
+
+These steps are for the hand-wired unit. With the [circuit board](#circuit-board), read that section first.
 
 First load the firmware and try everything on the table. **Finish all soldering before the battery goes into the case.** If the battery's plug has to be changed, cut and join one wire at a time, so that its two wires never touch.
 
@@ -267,7 +311,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ## Battery life
 
-**These are estimates. Nothing has been measured.** With the home receiver it should use about 3 mAh a day, and somewhat more on days when clouds come and go. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. **All these figures need the [cut D0 pin](#wiring).** Without the cut it would use about 11 mAh a day, and the cell would last about six weeks. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the sky in between.
+**These are estimates. Nothing has been measured.** With the home receiver it should use about 3 mAh a day, and somewhat more on days when clouds come and go. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. **In a hand-wired unit, all these figures need the [cut D0 pin](#wiring).** Without the cut it would use about 11 mAh a day, and the cell would last about six weeks. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the sky in between.
 
 To charge by USB, take the bracket down, undo the hood's four screws (the rear two through the 6 mm holes in the bracket) and lift the hood off in a dry place. The panel's wires stay on, so do not pull. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 
@@ -279,7 +323,7 @@ To charge by USB, take the bracket down, undo the hood's four screws (the rear t
 - **A dirty window reads low.** Wipe it with a soft wet cloth every few weeks, and after dust storms. Change the disc when it is scratched or yellow.
 - **Clouds.** Each reading is a moment, not an average. Broken clouds make it jump.
 - **It must not fall.** Tie the safety cord, and check the cord and the screws after storms and once a year. Do not hang it above a street or a path.
-- **Strength is only a calculation.** We checked the bracket on a computer, on four wall screws at 60 °C: 10 kg pushing down on the case, pulling it away or pushing it sideways, and someone leaning on the window's end with 6 kg in a storm. The lowest result was an estimated 3.4 times the strength it needs. Under its own weight for ten years it was 7. The screws, the plugs, the wall, shaking and poor prints were not checked.
+- **Strength is only a calculation.** We checked the bracket on a computer, on four wall screws at 60 °C: 10 kg pushing down on the case, pulling it away or pushing it sideways, and someone leaning on the window's end with 6 kg in a storm. The lowest result was an estimated 3.3 times the strength it needs. Under its own weight for ten years it was 7. The screws, the plugs, the wall, shaking and poor prints were not checked.
 - **Battery.** Do not use a swollen, dented or unprotected cell.
 - **The case and the post** are meant to shed rain but are not sealed against standing water. If mist shows under the window, open the post and dry it.
 - **Lightning.** Do not make it the highest point, and stay away from it in a storm.
@@ -297,6 +341,7 @@ This design is free to take and improve. What we would do next:
 - The window's seal in a monsoon, and mist inside the post.
 - The bracket and its screws with real loads, heat and shaking.
 - Radio range, battery life, and the fit of the printed parts.
+- The circuit board: nobody has made one yet.
 
 **Improve**
 
@@ -304,7 +349,8 @@ This design is free to take and improve. What we would do next:
 - Mould the window as a small raised dome, so that water and dust run off and a low sun is measured better.
 - Calibrate every unit at the factory under a lamp of known strength.
 - Average over several minutes, and correct for the height of the sun.
-- Replace the hand wiring with one circuit board, and add a vent that lets damp out.
+- Go from the [carrier board](#circuit-board) to one board with its own certified radio module, and join the sensor to it with a sealed, locking plug.
+- Add a vent that lets damp out.
 - Give every unit its own radio key at the factory.
 - Add a mount for railings and round poles that is bolted, with a V behind it, and test it.
 
@@ -328,6 +374,7 @@ This design is free to take and improve. What we would do next:
 | [`firmware/sun_meter`](firmware/sun_meter) | The program. `sun_meter.ino`, `sun_logic.h` and `ltr390.h` are about the sun. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad 9 files, `fabrication` for the board maker, and the check reports |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

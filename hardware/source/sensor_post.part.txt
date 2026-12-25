@@ -8,7 +8,7 @@ part "Window post" {
   param length = 44 mm in 44..60 mm "Post length"
   param width = 40 mm in 40..56 mm "Post width"
   // why: the window has to stand higher than the solar panel, or the panel shades it from a low sun
-  param tall = 50 mm in 48..70 mm "Post height"
+  param tall = 53 mm in 51..70 mm "Post height"
   let skin = 3 mm
 
   sketch plan on xy { outline = rect(length, width, corner: 7 mm) }
