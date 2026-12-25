@@ -178,7 +178,7 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 - It needs the taller hood of the present files.
 - **Stick insulating (Kapton) tape over the heads of the three tray screws.** They are steel and sit under the board, close to its pins.
 - Lay the board on strips of non-conducting foam tape, 2.5 mm thick. Do not screw it down: the battery is underneath. Cable ties do not hold it either, because the board covers or misses the tray's slots.
-- Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's nuts. By the model there is 3.9 mm of space up to the hood's roof, so the closed hood presses the pad lightly and keeps the board down. Measure your own boards: the pad should be 1 to 1.5 mm thicker than the space. If the hood does not close without force, take a thinner pad.
+- Stick a pad of soft foam, about 10 × 12 mm and 7 mm thick, on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. In the 3D model there is 5.7 mm of space up to the hood's roof, so the closed hood presses the pad lightly and keeps the board down. Measure your own: the foam should be 1 to 1.5 mm thicker than the space. If the hood does not close without force, take thinner foam.
 - The four sensor wires get an XH plug at one end and push-on ends at the other. Lead the **push-on ends** down through the hole in the case base, because the plug is too wide for it.
 - Finish all soldering before the battery goes into the case.
 
