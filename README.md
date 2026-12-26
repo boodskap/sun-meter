@@ -156,6 +156,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/sun_meter_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Two things differ from the hand wiring.** D0 is not joined to the radio board here, so **the XIAO's D0 pin stays uncut**. And a small transistor (Q1) protects the XIAO from a reversed battery. Check the polarity with a meter all the same.
 
 **To order it**, send [`sun_meter_gerbers.zip`](hardware/pcb/fabrication/sun_meter_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [parts list](hardware/pcb/fabrication/sun_meter_parts_list.csv) and the [placement file](hardware/pcb/fabrication/sun_meter_placement.csv) are for having the small parts fitted. We left the shop part numbers empty, so whoever orders fills them in and checks each part's direction in the maker's preview. The [circuit diagram](hardware/pcb/fabrication/sun_meter_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/sun_meter_assembly_drawing.pdf) and the KiCad 9 files are in [`hardware/pcb`](hardware/pcb).
